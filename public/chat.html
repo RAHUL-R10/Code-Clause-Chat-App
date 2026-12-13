@@ -3,45 +3,84 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23030703'/%3E%3Ctext x='4' y='23' font-family='monospace' font-size='20' font-weight='bold' fill='%2339ff6a'%3E%3E_%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
-  <title>Chat Application</title>
+  <script src="js/common.js"></script>
+  <title>ChatOS</title>
 </head>
 <body>
-  <div class="chat-container">
-    <header class="chat-header">
-      <h1><i class="fas fa-comments"></i> Chat Application</h1>
-      <a href="index.html" class="btn">Leave Room</a>
-    </header>
-    <main class="chat-main">
-      <div class="chat-sidebar">
-        <h3><i class="fas fa-comments"></i> Room Name:</h3>
-        <h2 id="room-name"></h2>
-        <h3><i class="fas fa-users"></i> Users</h3>
-        <ul id="users"></ul>
+  <div class="term-window" id="window">
+    <div class="titlebar">
+      <div class="lights"><span></span><span></span><span></span></div>
+      <div class="title" id="title">connecting…</div>
+      <div class="actions">
+        <button type="button" class="term-btn who-toggle" id="who-toggle" aria-label="Show online users">who</button>
+        <button type="button" class="term-btn theme-toggle" aria-label="Toggle light and dark theme">
+          <span class="to-light">light</span><span class="to-dark">dark</span>
+        </button>
+        <a href="index.html" class="term-btn" title="Leave room">exit</a>
       </div>
-      <div class="chat-messages"></div>
-    </main>
-    <div class="chat-form-container">
-      <form id="chat-form">
-        <input
-          id="msg"
-          type="text"
-          placeholder="Enter Message"
-          required
-          autocomplete="off"
-        />
-        <button class="btn"><i class="fas fa-paper-plane"></i> Send</button>
-      </form>
+    </div>
+
+    <div class="chat-body">
+      <section class="chat-main">
+        <div class="screen" id="chat-messages" role="log" aria-live="polite"></div>
+
+        <button type="button" class="new-output-btn" id="new-output-btn">↓ new output</button>
+
+        <div class="typing-line" id="typing-line" aria-live="polite"></div>
+
+        <!-- :shortcode autocomplete -->
+        <ul class="popup emoji-suggest" id="emoji-suggest" role="listbox" aria-label="Emoji suggestions" hidden></ul>
+
+        <!-- emoji picker grid -->
+        <div class="popup emoji-picker" id="emoji-picker" role="dialog" aria-label="Emoji picker" hidden></div>
+
+        <form class="prompt-bar" id="chat-form" autocomplete="off">
+          <label class="ps1" for="msg">
+            <span class="user" id="ps1-user">guest</span><span class="host dim">@chatos</span>:<span class="path" id="ps1-path">~</span><span class="dim">$</span>
+          </label>
+          <textarea
+            id="msg"
+            rows="1"
+            maxlength="1000"
+            placeholder="type a message or /help"
+            spellcheck="false"
+            autocapitalize="off"
+          ></textarea>
+          <button type="button" class="term-btn emoji-btn" id="emoji-btn" aria-label="Insert emoji" aria-expanded="false">:)</button>
+          <button class="term-btn send-btn" aria-label="Send">send</button>
+        </form>
+      </section>
+
+      <aside class="who-pane" id="who-pane">
+        <div class="pane-header">
+          <span><span class="accent">$</span> who</span>
+          <button type="button" class="term-btn pane-close" id="pane-close" aria-label="Close user list">x</button>
+        </div>
+        <div class="pane-section dim" id="pane-room"></div>
+        <ul class="who-list" id="users"></ul>
+      </aside>
+      <div class="pane-backdrop" id="pane-backdrop"></div>
+    </div>
+
+    <!-- reaction picker, moved next to the message being reacted to -->
+    <div class="popup reaction-picker" id="reaction-picker" role="dialog" aria-label="Add reaction" hidden></div>
+
+    <div class="statusbar" aria-hidden="true">
+      <span class="seg-room" id="status-room">[#]</span>
+      <span id="status-users">0 users</span>
+      <span class="spacer"></span>
+      <span class="hide-sm" id="status-chars"></span>
+      <span class="hide-sm">/help</span>
+      <span id="status-link">link: --</span>
+      <span id="status-clock">--:--</span>
     </div>
   </div>
 
-  <script
-  src="https://cdnjs.cloudflare.com/ajax/libs/qs/6.9.2/qs.min.js"
-  integrity="sha256-TDxXjkAUay70ae/QJBEpGKkpVslXaHHayklIVglFRT4="
-  crossorigin="anonymous"
-></script>
   <script src="/socket.io/socket.io.js"></script>
+  <script src="js/emoji.js"></script>
+  <script src="js/markdown.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
